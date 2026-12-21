@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'jb887752@gmail.com';
+    }
+    match /siteContent/{document} {
+      allow read: if document == 'main';
+      allow create, update, delete: if isAdmin();
+    }
+    match /pdfSuggestions/{pdfId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /notices/{noticeId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /admissionApplications/{applicationId} {
+      allow create: if request.resource.data.keys().hasAll(['studentName','className','phone','guardianPhone','course','address','guardianConsent','status','createdAt'])
+        && request.resource.data.guardianConsent == true
+        && request.resource.data.status == 'pending'
+        && request.resource.data.studentName is string
+        && request.resource.data.studentName.size() > 0
+        && request.resource.data.studentName.size() <= 100
+        && request.resource.data.phone is string
+        && request.resource.data.guardianPhone is string;
+      allow read, update, delete: if isAdmin();
+    }
+    match /marksheets/{marksheetId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}

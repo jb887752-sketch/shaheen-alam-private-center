@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin Panel | শাহীন আলম প্রাইভেট সেন্টার</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#17253b;font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;line-height:1.6}.wrap{width:min(850px,92%);margin:35px auto}.panel{background:#fff;padding:26px;border-radius:18px;box-shadow:0 8px 30px #102b5214}h1{color:#102b52;margin-top:0}.muted{color:#627086}.field{margin:14px 0}label{display:block;font-weight:700;margin-bottom:5px}input,textarea{width:100%;padding:11px;border:1px solid #ccd6e4;border-radius:9px;font:inherit}textarea{min-height:75px}button,.btn{border:0;border-radius:9px;padding:11px 17px;background:#1769aa;color:white;font-weight:700;font:inherit;cursor:pointer;margin:6px 5px 6px 0}button.secondary{background:#52657d}#editor{display:none}.status{padding:10px;background:#eef5fc;border-radius:9px;margin:12px 0}.hint{font-size:13px;color:#627086}a{color:#1769aa}
+</style></head><body><main class="wrap"><div class="panel"><h1>শাহীন আলম প্রাইভেট সেন্টার — Admin Panel</h1><p class="muted">Google Account দিয়ে প্রবেশ করে ওয়েবসাইটের তথ্য পরিবর্তন করুন।</p><div id="signedOut"><button id="login">Google দিয়ে লগইন করুন</button></div><div id="editor"><div class="status" id="who"></div>
+<div style="border-top:1px solid #e5ebf3;margin:24px 0"></div>
+<div style="border-top:1px solid #e5ebf3;margin:24px 0"></div>
+
+<h2>📋 অনলাইন মার্কশিট পরিচালনা</h2>
+<p class="hint">শিক্ষার্থীদের পরীক্ষার ফলাফল তৈরি ও প্রকাশ করুন।</p>
+
+<div class="field">
+<label>পরীক্ষার নাম</label>
+<select id="resultExam">
+<option value="">পরীক্ষা নির্বাচন করুন</option>
+<option>প্রথম সাময়িক পরীক্ষা</option>
+<option>দ্বিতীয় সাময়িক পরীক্ষা</option>
+<option>বার্ষিক পরীক্ষা</option>
+<option>মডেল টেস্ট</option>
+<option>বিশেষ পরীক্ষা</option>
+</select>
+</div>
+
+<div class="field">
+<label>পরীক্ষার সাল</label>
+<input id="resultYear" type="number" placeholder="যেমন: ২০২৬">
+</div>
+
+<div class="field">
+<label>শ্রেণি</label>
+<select id="resultClass">
+<option value="">শ্রেণি নির্বাচন করুন</option>
+<option>প্রথম</option><option>দ্বিতীয়</option>
+<option>তৃতীয়</option><option>চতুর্থ</option>
+<option>পঞ্চম</option><option>ষষ্ঠ</option>
+<option>সপ্তম</option><option>অষ্টম</option>
+<option>নবম</option><option>দশম</option>
+</select>
+</div>
+
+<div class="field">
+<label>শিক্ষার্থীর নাম</label>
+<input id="resultStudentName" placeholder="শিক্ষার্থীর নাম">
+</div>
+
+<div class="field">
+<label>রোল নম্বর</label>
+<input id="resultRoll" placeholder="রোল নম্বর">
+</div>
+
+<div class="field">
+<label>রেজিস্ট্রেশন নম্বর</label>
+<input id="resultReg" placeholder="রেজিস্ট্রেশন নম্বর">
+</div>
+
+<div class="field">
+<label>বিষয়ভিত্তিক নম্বর</label>
+<textarea id="resultSubjects" placeholder="বাংলা | 100 | 85&#10;ইংরেজি | 100 | 80&#10;গণিত | 100 | 90"></textarea>
+<p class="hint">প্রতি লাইনে লিখবে: বিষয় | পূর্ণ নম্বর | প্রাপ্ত নম্বর</p>
+</div>
+
+<div class="field">
+<label>GPA</label>
+<input id="resultGpa" type="number" step="0.01" min="0" max="5" placeholder="যেমন: 5.00">
+</div>
+
+<div class="field">
+<label>ফলাফল</label>
+<select id="resultStatus">
+<option value="উত্তীর্ণ">উত্তীর্ণ</option>
+<option value="অনুত্তীর্ণ">অনুত্তীর্ণ</option>
+</select>
+</div>
+
+<button id="saveMarksheet" type="button">মার্কশিট Save করুন</button>
+<div id="marksheetAdminStatus" class="status">মার্কশিট তৈরির জন্য প্রস্তুত।</div>
+
+<h3>তৈরি করা মার্কশিটসমূহ</h3>
+<div id="adminMarksheetList" class="hint">মার্কশিট তালিকা লোড হবে।</div>
+
+<h2>অনলাইন ভর্তি আবেদন</h2><p class="hint">শিক্ষার্থীদের আবেদন দেখুন এবং গ্রহণ বা বাতিল করুন।</p><div id="adminAdmissionList" class="hint">আবেদন তালিকা লোড হচ্ছে…</div>
+<div style="border-top:1px solid #e5ebf3;margin:24px 0"></div><h2>হোমপেজ স্লাইডার পরিচালনা</h2><p class="hint">ছবি ও ক্যাপশন যোগ করুন। প্রকাশিত স্লাইডার মূল ওয়েবসাইটে দেখা যাবে।</p><div class="field"><label>স্লাইডারের লেখা</label><input id="newSlideCaption" maxlength="140" placeholder="শিখি যত্নে, এগিয়ে যাই আত্মবিশ্বাসে"></div><div class="field"><label>স্লাইডারের ছবি</label><input id="newSlideFile" type="file" accept="image/*"></div><button id="addNewSlide" type="button">স্লাইডার যোগ করুন</button><div id="slideAdminStatus" class="status">নতুন স্লাইডার যোগের জন্য প্রস্তুত।</div><h3>বর্তমান স্লাইডার</h3><div id="adminSlideItems" class="hint">স্লাইডার তালিকা লোড হচ্ছে…</div>
+<h2>PDF সাজেশন আপলোড</h2><p class="hint">PDF Google Drive-এ রাখা হবে। শিক্ষার্থী ও অভিভাবক লগইন ছাড়াই দেখতে ও ডাউনলোড করতে পারবেন।</p>
+<div class="field"><label>শ্রেণি</label><select id="pdfClass"><option value="">শ্রেণি নির্বাচন করুন</option><option>প্রথম</option><option>দ্বিতীয়</option><option>তৃতীয়</option><option>চতুর্থ</option><option>পঞ্চম</option><option>ষষ্ঠ</option><option>সপ্তম</option><option>অষ্টম</option><option>নবম</option><option>দশম</option></select></div>
+<div class="field"><label>বিষয়</label><input id="pdfSubject" placeholder="যেমন: গণিত"></div><div class="field"><label>PDF-এর নাম</label><input id="pdfTitle" placeholder="যেমন: অধ্যায়ভিত্তিক সাজেশন"></div>
+<div class="field"><label>PDF ফাইল</label><input id="pdfFile" type="file" accept="application/pdf,.pdf"></div><button id="uploadPdf">PDF আপলোড করুন</button><div class="hint">প্রতি PDF সর্বোচ্চ 15 MB। প্রথম আপলোডে Google অনুমতি চাইবে।</div><div id="pdfStatus" class="status">PDF আপলোডের জন্য প্রস্তুত।</div>
+<h3>আপলোড করা PDF</h3><div id="adminPdfList" class="hint">তালিকা লোড হচ্ছে…</div><div style="border-top:1px solid #e5ebf3;margin:24px 0"></div>
+<h2>নোটিশ প্রকাশ ও পরিচালনা</h2><p class="hint">লিখিত নোটিশ, ছবি এবং PDF সংযুক্ত করে প্রকাশ করুন। প্রকাশিত নোটিশ সবাই ওয়েবসাইটে দেখতে পারবে।</p>
+<div class="field"><label>নোটিশের শিরোনাম</label><input id="noticeTitle" placeholder="যেমন: পরীক্ষার সময়সূচি"></div>
+<div class="field"><label>নোটিশের বিস্তারিত</label><textarea id="noticeBody" placeholder="নোটিশের সম্পূর্ণ বিবরণ লিখুন" style="min-height:130px"></textarea></div>
+<div class="field"><label>নোটিশের তারিখ</label><input id="noticeDate" type="date"></div>
+<div class="field"><label>ছবি সংযুক্ত করুন (ঐচ্ছিক)</label><input id="noticeImage" type="file" accept="image/*"></div>
+<div class="field"><label>PDF সংযুক্ত করুন (ঐচ্ছিক)</label><input id="noticePdf" type="file" accept="application/pdf,.pdf"></div>
+<input id="noticeEditId" type="hidden"><button id="publishNotice">নোটিশ প্রকাশ করুন</button><button class="secondary" id="cancelNoticeEdit" type="button" style="display:none">সম্পাদনা বাতিল</button>
+<div id="noticeStatus" class="status">নতুন নোটিশ প্রকাশের জন্য প্রস্তুত।</div><h3>প্রকাশিত নোটিশসমূহ</h3><div id="adminNoticeList" class="hint">নোটিশ তালিকা লোড হচ্ছে…</div>
+<div style="border-top:1px solid #e5ebf3;margin:24px 0"></div>
+<div class="field"><label>প্রধান শিরোনাম</label><textarea id="heroTitle"></textarea></div>
+<div class="field"><label>প্রধান পরিচিতি</label><textarea id="heroDescription"></textarea></div>
+<div class="field"><label>আমাদের সম্পর্কে</label><textarea id="aboutDescription"></textarea></div>
+<div class="field"><label>ঠিকানা</label><textarea id="address"></textarea></div>
+<div class="field"><label>মোবাইল ১</label><input id="phone1"></div><div class="field"><label>মোবাইল ২</label><input id="phone2"></div>
+<div class="field"><label>Facebook লিংক</label><input id="facebook"></div><div class="field"><label>প্রতি ব্যাচে সর্বোচ্চ শিক্ষার্থী</label><input id="batchSize"></div>
+<div class="field"><label>ভর্তি সংক্রান্ত তথ্য</label><textarea id="admissionText"></textarea></div>
+<div class="field"><label>কোর্সসমূহ (প্রতি লাইনে একটি)</label><textarea id="courses"></textarea></div>
+<div class="field"><label>সুবিধাসমূহ (প্রতি লাইনে: শিরোনাম | বিবরণ)</label><textarea id="features" style="min-height:130px"></textarea><div class="hint">উদাহরণ: ছোট ব্যাচ | প্রতি ব্যাচে সর্বোচ্চ ১০ জন শিক্ষার্থী।</div></div>
+<button id="save">পরিবর্তন Save করুন</button><button class="secondary" id="logout">Logout</button><p class="hint">Save করার পর মূল ওয়েবসাইট খুলে পরিবর্তন দেখুন।</p></div><div id="status" class="status">প্রথমে Admin Google Account দিয়ে লগইন করুন।</div><p><a href="index.html">← মূল ওয়েবসাইটে ফিরে যান</a></p></div></main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,collection,addDoc,getDocs,deleteDoc,updateDoc} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {firebaseConfig} from "./firebase-config.js";
+const ADMIN_EMAIL="jb887752@gmail.com";
+const DRIVE_FOLDER_ID="1dkTFgHZu4lL2iCBPEi-ucebBjKeIdg";
+const GOOGLE_CLIENT_ID="3692719511-c8hsgbck6i2slkr2e6thser14egd05hp.apps.googleusercontent.com";
+let driveAccessToken=null; const app=initializeApp(firebaseConfig); const auth=getAuth(app); const db=getFirestore(app); const provider=new GoogleAuthProvider(); const ref=doc(db,'siteContent','main');
+const $=id=>document.getElementById(id); const status=m=>$('status').textContent=m;
+const pdfStatus=m=>$('pdfStatus').textContent=m;
+function getDriveToken(){return new Promise((resolve,reject)=>{if(!window.google?.accounts?.oauth2){reject(new Error('Google অনুমতি লাইব্রেরি লোড হয়নি। Refresh করুন।'));return}const client=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:'https://www.googleapis.com/auth/drive.file',callback:r=>{if(r.error){reject(new Error(r.error));return}driveAccessToken=r.access_token;resolve(driveAccessToken)}});client.requestAccessToken({prompt:'consent'});});}
+async function refreshPdfList(){const host=$('adminPdfList');try{const snap=await getDocs(collection(db,'pdfSuggestions'));const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));host.innerHTML=rows.length?rows.map(x=>`<div style="padding:8px;border-bottom:1px solid #e5ebf3"><b>${escapeHtml(x.className||'')}</b> — ${escapeHtml(x.subject||'')} — ${escapeHtml(x.title||'')} <button class="secondary" data-del="${x.id}">তালিকা থেকে মুছুন</button></div>`).join(''):'কোনো PDF আপলোড করা হয়নি।';host.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('তালিকা থেকে এই PDF সরাবেন? Drive-এর মূল ফাইল আলাদাভাবে মুছতে হবে।'))return;await deleteDoc(doc(db,'pdfSuggestions',b.dataset.del));refreshPdfList()});}catch(e){host.textContent='PDF তালিকা পড়া যায়নি: '+e.message}}
+async function uploadPdf(){const cls=$('pdfClass').value,subject=$('pdfSubject').value.trim(),title=$('pdfTitle').value.trim(),file=$('pdfFile').files[0];if(!cls||!subject||!title||!file){pdfStatus('শ্রেণি, বিষয়, PDF-এর নাম ও ফাইল নির্বাচন করুন।');return}if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){pdfStatus('শুধু PDF ফাইল আপলোড করা যাবে।');return}if(file.size>15*1024*1024){pdfStatus('PDF ফাইলটি 15 MB-এর বেশি।');return}$('uploadPdf').disabled=true;pdfStatus('Google Drive অনুমতি নেওয়া হচ্ছে…');try{const token=await getDriveToken();const boundary='shaheen_pdf_boundary_2026';const metadata={name:`${cls} শ্রেণি - ${subject} - ${title}.pdf`,mimeType:'application/pdf',parents:[DRIVE_FOLDER_ID]};const body=new Blob([`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n--${boundary}\r\nContent-Type: application/pdf\r\n\r\n`,file,`\r\n--${boundary}--`],{type:`multipart/related; boundary=${boundary}`});const response=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':`multipart/related; boundary=${boundary}`},body});if(!response.ok)throw new Error('Drive upload failed: '+await response.text());const uploaded=await response.json();const permission=await fetch(`https://www.googleapis.com/drive/v3/files/${uploaded.id}/permissions`,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({type:'anyone',role:'reader'})});if(!permission.ok)throw new Error('Public permission failed: '+await permission.text());const link=uploaded.webViewLink||`https://drive.google.com/file/d/${uploaded.id}/view`;await addDoc(collection(db,'pdfSuggestions'),{className:cls,subject,title,fileId:uploaded.id,webViewLink:link,downloadUrl:`https://drive.google.com/uc?export=download&id=${uploaded.id}`,createdAt:new Date().toISOString()});pdfStatus('সফল! PDF আপলোড হয়েছে। এখন ওয়েবসাইটে সবার জন্য দেখা যাবে।');$('pdfFile').value='';await refreshPdfList();}catch(e){pdfStatus('আপলোড হয়নি: '+e.message+' । API, OAuth অনুমতি ও Firestore Rules পরীক্ষা করুন।')}finally{$('uploadPdf').disabled=false}}
+$('noticeDate').value=new Date().toISOString().slice(0,10);
+$('uploadPdf').onclick=uploadPdf;
+const noticeStatus=m=>$('noticeStatus').textContent=m;
+async function uploadNoticeAsset(file){if(!file)return null;if(file.size>15*1024*1024)throw new Error('ছবি বা PDF সর্বোচ্চ 15 MB হতে পারবে।');const token=await getDriveToken();const meta={name:`Notice-${Date.now()}-${file.name}`,mimeType:file.type||'application/octet-stream',parents:[DRIVE_FOLDER_ID]};const boundary='shaheen_notice_boundary';const body=new Blob([`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${boundary}\r\nContent-Type: ${file.type||'application/octet-stream'}\r\n\r\n`,file,`\r\n--${boundary}--`],{type:`multipart/related; boundary=${boundary}`});const res=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':`multipart/related; boundary=${boundary}`},body});if(!res.ok)throw new Error('Drive upload ব্যর্থ: '+await res.text());const f=await res.json();const perm=await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}/permissions`,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({type:'anyone',role:'reader'})});if(!perm.ok)throw new Error('ফাইলের public permission দেওয়া যায়নি: '+await perm.text());return {fileId:f.id,url:f.webViewLink||`https://drive.google.com/file/d/${f.id}/view`,downloadUrl:`https://drive.google.com/uc?export=download&id=${f.id}`,name:file.name,mimeType:file.type};}
+function clearNoticeForm(){$('noticeTitle').value='';$('noticeBody').value='';$('noticeDate').value=new Date().toISOString().slice(0,10);$('noticeImage').value='';$('noticePdf').value='';$('noticeEditId').value='';$('publishNotice').textContent='নোটিশ প্রকাশ করুন';$('cancelNoticeEdit').style.display='none';}
+async function refreshNoticeList(){const host=$('adminNoticeList');try{const snap=await getDocs(collection(db,'notices'));const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.date||'').localeCompare(a.date||''));host.innerHTML=rows.length?rows.map(x=>`<div style="padding:10px;border-bottom:1px solid #e5ebf3"><b>${escapeHtml(x.title||'')}</b> — ${escapeHtml(x.date||'')}<br><button class="secondary" data-edit-notice="${x.id}">সম্পাদনা</button><button class="secondary" data-delete-notice="${x.id}">মুছুন</button></div>`).join(''):'এখনো কোনো নোটিশ প্রকাশ করা হয়নি।';host.querySelectorAll('[data-edit-notice]').forEach(b=>b.onclick=()=>{const x=rows.find(r=>r.id===b.dataset.editNotice);$('noticeEditId').value=x.id;$('noticeTitle').value=x.title||'';$('noticeBody').value=x.body||'';$('noticeDate').value=x.date||'';$('publishNotice').textContent='পরিবর্তন Save করুন';$('cancelNoticeEdit').style.display='inline-block';noticeStatus('সম্পাদনার জন্য নোটিশটি ফর্মে আনা হয়েছে। নতুন ছবি/PDF দিলে পুরোনো সংযুক্তির বদলে নতুনটি ব্যবহার হবে।');window.scrollTo({top:$('noticeTitle').getBoundingClientRect().top+window.scrollY-40,behavior:'smooth'});});host.querySelectorAll('[data-delete-notice]').forEach(b=>b.onclick=async()=>{if(!confirm('এই নোটিশটি মুছবেন?'))return;try{await deleteDoc(doc(db,'notices',b.dataset.deleteNotice));await refreshNoticeList();noticeStatus('নোটিশ মুছে ফেলা হয়েছে। Drive-এ থাকা সংযুক্ত ফাইল আলাদাভাবে মুছতে হবে।')}catch(e){noticeStatus('মুছতে সমস্যা: '+e.message)}});}catch(e){host.textContent='নোটিশ তালিকা পড়া যায়নি: '+e.message}}
+$('cancelNoticeEdit').onclick=clearNoticeForm;
+$('publishNotice').onclick=async()=>{const title=$('noticeTitle').value.trim(),body=$('noticeBody').value.trim(),date=$('noticeDate').value,editId=$('noticeEditId').value; if(!title||!body||!date){noticeStatus('শিরোনাম, বিস্তারিত ও তারিখ পূরণ করুন।');return}const btn=$('publishNotice');btn.disabled=true;try{noticeStatus('নোটিশ ও সংযুক্তি সংরক্ষণ হচ্ছে…');const imageFile=$('noticeImage').files[0],pdfFile=$('noticePdf').files[0];const old=editId?(await getDoc(doc(db,'notices',editId))).data()||{}:{};const image=imageFile?await uploadNoticeAsset(imageFile):(old.image||null);const pdf=pdfFile?await uploadNoticeAsset(pdfFile):(old.pdf||null);const data={title,body,date,image,pdf,updatedAt:new Date().toISOString(),createdAt:old.createdAt||new Date().toISOString()};if(editId)await setDoc(doc(db,'notices',editId),data);else await addDoc(collection(db,'notices'),data);noticeStatus(editId?'নোটিশের পরিবর্তন সংরক্ষণ হয়েছে।':'নোটিশ সফলভাবে প্রকাশ হয়েছে।');clearNoticeForm();await refreshNoticeList();}catch(e){noticeStatus('নোটিশ প্রকাশ হয়নি: '+e.message)}finally{btn.disabled=false}};
+
+async function refreshAdmissionList(){const host=$('adminAdmissionList');try{const snap=await getDocs(collection(db,'admissionApplications'));const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));host.innerHTML=rows.length?rows.map(x=>`<div style="padding:12px;border:1px solid #e5ebf3;border-radius:10px;margin:8px 0"><b>${escapeHtml(x.studentName||'')}</b> — ${escapeHtml(x.className||'')} শ্রেণি<br>অভিভাবক: ${escapeHtml(x.guardianName||'')}<br>মোবাইল: ${escapeHtml(x.phone||'')}<br>বিষয়: ${escapeHtml(x.subject||'')}<br>ঠিকানা: ${escapeHtml(x.address||'—')}<br>আবেদনের অবস্থা: <b>${x.status==='accepted'?'গৃহীত':x.status==='rejected'?'বাতিল':'অপেক্ষমাণ'}</b><br><button data-admit-accept="${x.id}" ${x.status==='accepted'?'disabled':''}>গ্রহণ করুন</button><button class="secondary" data-admit-reject="${x.id}" ${x.status==='rejected'?'disabled':''}>বাতিল করুন</button></div>`).join(''):'এখনো কোনো ভর্তি আবেদন জমা পড়েনি।';host.querySelectorAll('[data-admit-accept]').forEach(b=>b.onclick=()=>setAdmissionStatus(b.dataset.admitAccept,'accepted'));host.querySelectorAll('[data-admit-reject]').forEach(b=>b.onclick=()=>setAdmissionStatus(b.dataset.admitReject,'rejected'));}catch(e){host.textContent='আবেদন তালিকা পড়া যায়নি: '+e.message}}
+async function setAdmissionStatus(id,statusValue){try{await updateDoc(doc(db,'admissionApplications',id),{status:statusValue,reviewedAt:new Date().toISOString()});await refreshAdmissionList();status(statusValue==='accepted'?'আবেদন গ্রহণ করা হয়েছে।':'আবেদন বাতিল করা হয়েছে। SMS এখনো যুক্ত হয়নি।')}catch(e){status('অবস্থা পরিবর্তন হয়নি: '+e.message)}}
+let editingMarksheetId = null;
+
+
+function parseSubjects(value) {
+  const toEnglishDigits = text =>
+    String(text).replace(/[০-৯]/g, d =>
+      '০১২৩৪৫৬৭৮৯'.indexOf(d)
+    );
+
+  return value
+    .split(/\r?\n/)
+    .map(line => line.trim())
+    .filter(Boolean)
+    .map(line => {
+      const parts = line.split(/[|｜]/).map(x => x.trim());
+
+      if (parts.length !== 3) {
+        throw new Error('প্রতি লাইনে বিষয় | পূর্ণ নম্বর | প্রাপ্ত নম্বর লিখুন।');
+      }
+
+      const name = parts[0];
+      const full = Number(toEnglishDigits(parts[1]));
+      const obtained = Number(toEnglishDigits(parts[2]));
+
+      if (!name || !Number.isFinite(full) ||
+          !Number.isFinite(obtained) ||
+          full <= 0 || obtained < 0 || obtained > full) {
+        throw new Error('বিষয় বা নম্বর সঠিক নয়: ' + name);
+      }
+
+      return { name, full, obtained };
+    });
+}
+/* =========================================
+   ADMIN PANEL - REMAINING COMPLETE FUNCTIONS
+========================================= */
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+function englishDigits(value) {
+  return String(value).replace(/[০-৯]/g, d =>
+    '০১২৩৪৫৬৭৮৯'.indexOf(d)
+  );
+}
+
+/* Google Drive library */
+function loadGoogleIdentity() {
+  return new Promise((resolve, reject) => {
+    if (window.google?.accounts?.oauth2) {
+      resolve();
+      return;
+    }
+
+    const oldScript = document.querySelector(
+      'script[data-google-identity]'
+    );
+
+    if (oldScript) {
+      oldScript.addEventListener('load', resolve, { once: true });
+      oldScript.addEventListener('error', reject, { once: true });
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.src = 'https://accounts.google.com/gsi/client';
+    script.async = true;
+    script.defer = true;
+    script.dataset.googleIdentity = 'true';
+    script.onload = resolve;
+    script.onerror = () => reject(
+      new Error('Google Drive লাইব্রেরি লোড হয়নি।')
+    );
+    document.head.appendChild(script);
+  });
+}
+
+/* =========================================
+   MARKSHEET
+========================================= */
+
+async function refreshMarksheetList() {
+  const host = $('adminMarksheetList');
+
+  try {
+    const snap = await getDocs(collection(db, 'marksheets'));
+
+    const rows = snap.docs.map(d => ({
+      id: d.id,
+      ...d.data()
+    })).sort((a, b) =>
+      String(b.createdAt || '').localeCompare(
+        String(a.createdAt || '')
+      )
+    );
+
+    host.innerHTML = rows.length
+      ? rows.map(x => `
+        <div style="padding:12px;border:1px solid #e5ebf3;border-radius:10px;margin:9px 0">
+          <b>${escapeHtml(x.studentName)}</b><br>
+          পরীক্ষা: ${escapeHtml(x.exam)} |
+          সাল: ${escapeHtml(x.year)}<br>
+          শ্রেণি: ${escapeHtml(x.className)} |
+          রোল: ${escapeHtml(x.roll)}<br>
+          রেজিস্ট্রেশন: ${escapeHtml(x.registration)}<br>
+          অবস্থা:
+          <b>${x.published ? 'প্রকাশিত' : 'অপ্রকাশিত'}</b>
+          <br>
+          <button type="button" data-edit-result="${x.id}">
+            সম্পাদনা
+          </button>
+          <button type="button" class="secondary"
+            data-publish-result="${x.id}">
+            ${x.published ? 'অপ্রকাশিত করুন' : 'প্রকাশ করুন'}
+          </button>
+          <button type="button" class="secondary"
+            data-delete-result="${x.id}">
+            মুছুন
+          </button>
+        </div>
+      `).join('')
+      : 'এখনো কোনো মার্কশিট তৈরি হয়নি।';
+
+    host.querySelectorAll('[data-edit-result]').forEach(btn => {
+      btn.onclick = () => {
+        const x = rows.find(r => r.id === btn.dataset.editResult);
+        if (!x) return;
+
+        editingMarksheetId = x.id;
+
+        $('resultExam').value = x.exam || '';
+        $('resultYear').value = x.year || '';
+        $('resultClass').value = x.className || '';
+        $('resultStudentName').value = x.studentName || '';
+        $('resultRoll').value = x.roll || '';
+        $('resultReg').value = x.registration || '';
+        $('resultSubjects').value = (x.subjects || [])
+          .map(s => `${s.name} | ${s.full} | ${s.obtained}`)
+          .join('\n');
+        $('resultGpa').value = x.gpa ?? '';
+        $('resultStatus').value = x.status || 'উত্তীর্ণ';
+
+        $('saveMarksheet').textContent = 'পরিবর্তন Save করুন';
+        $('marksheetAdminStatus').textContent =
+          'মার্কশিট সম্পাদনার জন্য প্রস্তুত।';
+
+        window.scrollTo({
+          top: $('resultExam').getBoundingClientRect().top +
+            window.scrollY - 30,
+          behavior: 'smooth'
+        });
+      };
+    });
+
+    host.querySelectorAll('[data-publish-result]').forEach(btn => {
+      btn.onclick = async () => {
+        try {
+          const x = rows.find(r => r.id === btn.dataset.publishResult);
+          if (!x) return;
+
+          await updateDoc(doc(db, 'marksheets', x.id), {
+            published: !x.published,
+            updatedAt: new Date().toISOString()
+          });
+
+          await refreshMarksheetList();
+          $('marksheetAdminStatus').textContent =
+            x.published
+              ? 'মার্কশিট অপ্রকাশিত করা হয়েছে।'
+              : 'মার্কশিট প্রকাশ করা হয়েছে।';
+        } catch (e) {
+          $('marksheetAdminStatus').textContent =
+            'পরিবর্তন হয়নি: ' + e.message;
+        }
+      };
+    });
+
+    host.querySelectorAll('[data-delete-result]').forEach(btn => {
+      btn.onclick = async () => {
+        if (!confirm('এই মার্কশিটটি মুছে ফেলবেন?')) return;
+
+        try {
+          await deleteDoc(doc(db, 'marksheets', btn.dataset.deleteResult));
+          await refreshMarksheetList();
+          $('marksheetAdminStatus').textContent =
+            'মার্কশিট মুছে ফেলা হয়েছে।';
+        } catch (e) {
+          $('marksheetAdminStatus').textContent =
+            'মুছতে সমস্যা: ' + e.message;
+        }
+      };
+    });
+
+  } catch (e) {
+    host.textContent = 'মার্কশিট তালিকা পড়া যায়নি: ' + e.message;
+  }
+}
+
+function clearMarksheetForm() {
+  editingMarksheetId = null;
+
+  [
+    'resultExam',
+    'resultYear',
+    'resultClass',
+    'resultStudentName',
+    'resultRoll',
+    'resultReg',
+    'resultSubjects',
+    'resultGpa'
+  ].forEach(id => $(id).value = '');
+
+  $('resultStatus').value = 'উত্তীর্ণ';
+  $('saveMarksheet').textContent = 'মার্কশিট Save করুন';
+}
+
+$('saveMarksheet').onclick = async () => {
+  const btn = $('saveMarksheet');
+
+  try {
+    const exam = $('resultExam').value;
+    const year = englishDigits($('resultYear').value.trim());
+    const className = $('resultClass').value;
+    const studentName = $('resultStudentName').value.trim();
+    const roll = englishDigits($('resultRoll').value.trim());
+    const registration = englishDigits($('resultReg').value.trim());
+    const gpaText = englishDigits($('resultGpa').value.trim());
+    const resultStatus = $('resultStatus').value;
+
+    if (!exam || !year || !className || !studentName ||
+        !roll || !registration) {
+      throw new Error('সব প্রয়োজনীয় তথ্য পূরণ করুন।');
+    }
+
+    if (!/^\d{4}$/.test(year)) {
+      throw new Error('পরীক্ষার সাল ৪ সংখ্যায় লিখুন।');
+    }
+
+    const subjects = parseSubjects($('resultSubjects').value);
+
+    if (!subjects.length) {
+      throw new Error('বিষয়ভিত্তিক নম্বর লিখুন।');
+    }
+
+    const gpa = gpaText === '' ? null : Number(gpaText);
+
+    if (gpa !== null &&
+        (!Number.isFinite(gpa) || gpa < 0 || gpa > 5)) {
+      throw new Error('GPA ০ থেকে ৫-এর মধ্যে লিখুন।');
+    }
+
+    btn.disabled = true;
+    $('marksheetAdminStatus').textContent = 'মার্কশিট Save হচ্ছে…';
+
+    const data = {
+      exam,
+      year,
+      className,
+      studentName,
+      roll,
+      registration,
+      subjects,
+      gpa,
+      status: resultStatus,
+      updatedAt: new Date().toISOString()
+    };
+
+    if (editingMarksheetId) {
+      await updateDoc(
+        doc(db, 'marksheets', editingMarksheetId),
+        data
+      );
+      $('marksheetAdminStatus').textContent =
+        'মার্কশিটের পরিবর্তন Save হয়েছে।';
+    } else {
+      await addDoc(collection(db, 'marksheets'), {
+        ...data,
+        published: false,
+        createdAt: new Date().toISOString()
+      });
+      $('marksheetAdminStatus').textContent =
+        'মার্কশিট তৈরি হয়েছে। প্রকাশ করতে নিচের তালিকার প্রকাশ বাটনে চাপ দিন।';
+    }
+
+    clearMarksheetForm();
+    await refreshMarksheetList();
+
+  } catch (e) {
+    $('marksheetAdminStatus').textContent =
+      'Save হয়নি: ' + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+/* =========================================
+   HOMEPAGE SLIDER
+========================================= */
+
+let adminSlides = [];
+
+async function refreshSlideList() {
+  const host = $('adminSlideItems');
+
+  try {
+    const snap = await getDoc(ref);
+    const data = snap.exists() ? snap.data() : {};
+
+    adminSlides = Array.isArray(data.sliderImages)
+      ? data.sliderImages
+      : [];
+
+    host.innerHTML = adminSlides.length
+      ? adminSlides.map((s, i) => `
+        <div style="padding:10px;border-bottom:1px solid #e5ebf3">
+          <b>${escapeHtml(s.caption || 'স্লাইডার')}</b><br>
+          <a href="${escapeHtml(s.url)}" target="_blank"
+             rel="noopener">ছবি দেখুন</a>
+          <button type="button" class="secondary"
+            data-delete-slide="${i}">
+            মুছুন
+          </button>
+        </div>
+      `).join('')
+      : 'এখনো কোনো স্লাইডার যোগ করা হয়নি।';
+
+    host.querySelectorAll('[data-delete-slide]').forEach(btn => {
+      btn.onclick = async () => {
+        if (!confirm('এই স্লাইডারটি সরাবেন?')) return;
+
+        try {
+          const index = Number(btn.dataset.deleteSlide);
+          const updated = adminSlides.filter((_, i) => i !== index);
+
+          await setDoc(ref, {
+            sliderImages: updated
+          }, { merge: true });
+
+          await refreshSlideList();
+          $('slideAdminStatus').textContent =
+            'স্লাইডার তালিকা থেকে সরানো হয়েছে।';
+        } catch (e) {
+          $('slideAdminStatus').textContent =
+            'স্লাইডার সরানো যায়নি: ' + e.message;
+        }
+      };
+    });
+
+  } catch (e) {
+    host.textContent = 'স্লাইডার পড়া যায়নি: ' + e.message;
+  }
+}
+
+$('addNewSlide').onclick = async () => {
+  const btn = $('addNewSlide');
+
+  try {
+    const caption = $('newSlideCaption').value.trim();
+    const file = $('newSlideFile').files[0];
+
+    if (!file) {
+      throw new Error('স্লাইডারের ছবি নির্বাচন করুন।');
+    }
+
+    if (!file.type.startsWith('image/')) {
+      throw new Error('শুধু ছবির ফাইল নির্বাচন করুন।');
+    }
+
+    btn.disabled = true;
+    $('slideAdminStatus').textContent =
+      'ছবি আপলোড হচ্ছে…';
+
+    await loadGoogleIdentity();
+
+    const uploaded = await uploadNoticeAsset(file);
+
+    const snap = await getDoc(ref);
+    const data = snap.exists() ? snap.data() : {};
+    const slides = Array.isArray(data.sliderImages)
+      ? data.sliderImages
+      : [];
+
+    slides.push({
+      url: uploaded.url,
+      fileId: uploaded.fileId,
+      name: uploaded.name,
+      caption: caption || 'শিখি যত্নে, এগিয়ে যাই আত্মবিশ্বাসে।'
+    });
+
+    await setDoc(ref, {
+      sliderImages: slides
+    }, { merge: true });
+
+    $('newSlideCaption').value = '';
+    $('newSlideFile').value = '';
+
+    await refreshSlideList();
+
+    $('slideAdminStatus').textContent =
+      'স্লাইডার সফলভাবে যোগ হয়েছে।';
+
+  } catch (e) {
+    $('slideAdminStatus').textContent =
+      'স্লাইডার যোগ হয়নি: ' + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+/* =========================================
+   WEBSITE CONTENT
+========================================= */
+
+async function loadSiteContent() {
+  try {
+    const snap = await getDoc(ref);
+    if (!snap.exists()) return;
+
+    const d = snap.data();
+
+    $('heroTitle').value = d.heroTitle || '';
+    $('heroDescription').value = d.heroDescription || '';
+    $('aboutDescription').value = d.aboutDescription || '';
+    $('address').value = d.address || '';
+    $('phone1').value = d.phone1 || '';
+    $('phone2').value = d.phone2 || '';
+    $('facebook').value = d.facebook || '';
+    $('batchSize').value = d.batchSize || '';
+    $('admissionText').value = d.admissionText || '';
+
+    $('courses').value = Array.isArray(d.courses)
+      ? d.courses.join('\n')
+      : '';
+
+    $('features').value = Array.isArray(d.features)
+      ? d.features.map(x =>
+          `${x.title || ''} | ${x.description || ''}`
+        ).join('\n')
+      : '';
+
+  } catch (e) {
+    status('ওয়েবসাইটের তথ্য পড়া যায়নি: ' + e.message);
+  }
+}
+
+$('save').onclick = async () => {
+  const btn = $('save');
+
+  try {
+    btn.disabled = true;
+    status('ওয়েবসাইটের তথ্য Save হচ্ছে…');
+
+    const courses = $('courses').value
+      .split(/\r?\n/)
+      .map(x => x.trim())
+      .filter(Boolean);
+
+    const features = $('features').value
+      .split(/\r?\n/)
+      .map(x => x.trim())
+      .filter(Boolean)
+      .map(line => {
+        const parts = line.split('|').map(x => x.trim());
+
+        if (parts.length < 2 || !parts[0] || !parts[1]) {
+          throw new Error(
+            'সুবিধার প্রতি লাইনে শিরোনাম | বিবরণ লিখুন।'
+          );
+        }
+
+        return {
+          title: parts[0],
+          description: parts.slice(1).join(' | '),
+          icon: '★'
+        };
+      });
+
+    const data = {
+      heroTitle: $('heroTitle').value.trim(),
+      heroDescription: $('heroDescription').value.trim(),
+      aboutDescription: $('aboutDescription').value.trim(),
+      address: $('address').value.trim(),
+      phone1: $('phone1').value.trim(),
+      phone2: $('phone2').value.trim(),
+      facebook: $('facebook').value.trim(),
+      batchSize: $('batchSize').value.trim(),
+      admissionText: $('admissionText').value.trim(),
+      courses,
+      features,
+      updatedAt: new Date().toISOString()
+    };
+
+    await setDoc(ref, data, { merge: true });
+
+    status('সফল! ওয়েবসাইটের তথ্য Save হয়েছে।');
+
+  } catch (e) {
+    status('Save হয়নি: ' + e.message);
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+/* =========================================
+   GOOGLE LOGIN AND ADMIN ACCESS
+========================================= */
+
+$('login').onclick = async () => {
+  try {
+    status('Google Login হচ্ছে…');
+    await signInWithPopup(auth, provider);
+  } catch (e) {
+    status('Login হয়নি: ' + e.message);
+  }
+};
+
+$('logout').onclick = async () => {
+  try {
+    await signOut(auth);
+    status('Logout সম্পন্ন হয়েছে।');
+  } catch (e) {
+    status('Logout হয়নি: ' + e.message);
+  }
+};
+
+/* Drive library loads in the background */
+loadGoogleIdentity().catch(e => console.warn(e));
+
+/* PDF upload waits for Google library */
+$('uploadPdf').onclick = async () => {
+  try {
+    await loadGoogleIdentity();
+    await uploadPdf();
+  } catch (e) {
+    pdfStatus('Google Drive চালু হয়নি: ' + e.message);
+  }
+};
+
+/* Admin login state */
+onAuthStateChanged(auth, async user => {
+  if (user && user.email === ADMIN_EMAIL) {
+    $('signedOut').style.display = 'none';
+    $('editor').style.display = 'block';
+
+    $('who').textContent = 'লগইন করেছেন: ' + user.email;
+    status('Admin Panel চালু হয়েছে।');
+
+    await Promise.all([
+      refreshAdmissionList(),
+      refreshPdfList(),
+      refreshNoticeList(),
+      refreshMarksheetList(),
+      refreshSlideList(),
+      loadSiteContent()
+    ]);
+
+  } else {
+    $('signedOut').style.display = 'block';
+    $('editor').style.display = 'none';
+
+    if (user) {
+      await signOut(auth);
+      status('এই Google Account-এর Admin অনুমতি নেই।');
+    } else {
+      status('প্রথমে Admin Google Account দিয়ে লগইন করুন।');
+    }
+  }
+});
+
+</script>
+</body>
+</html>
+
