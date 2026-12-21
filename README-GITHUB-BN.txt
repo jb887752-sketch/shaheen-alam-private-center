@@ -25,3 +25,6 @@
 Admin Panel: https://USERNAME.github.io/REPOSITORY/admin.html
 
 দ্রষ্টব্য: GitHub Pages শুধু static hosting। এই সাইটের ডেটা/লগইন Firebase-এ চলে; Firebase সেটিংস ও অনুমোদিত ডোমেইন আলাদাভাবে ঠিক রাখতে হবে।
+
+
+নতুন ডিজাইন: 3D প্রিমিয়াম থিম এবং logo-3d.png যুক্ত করা হয়েছে।

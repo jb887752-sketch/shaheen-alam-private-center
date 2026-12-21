@@ -39,14 +39,33 @@ footer{background:#0d2949;color:#dbe7f4;padding:24px 0;text-align:center;font-si
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form-field{display:flex;flex-direction:column;gap:5px}.form-field.full{grid-column:1/-1}.form-field label{font-weight:700;color:var(--navy);font-size:14px}.form-field input,.form-field select,.form-field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}.form-status{padding:11px 13px;border-radius:8px;background:#eef5fc;color:var(--navy);margin-top:12px;min-height:42px}.form-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:0 8px 24px #12345a0a}.form-card h3{color:var(--navy);margin:0 0 12px}.result-sheet{margin-top:18px;border:2px solid var(--navy);border-radius:10px;padding:20px;background:#fff}.result-sheet h3{text-align:center;margin:0;color:var(--navy)}.result-sheet .school{text-align:center;color:var(--muted);margin-bottom:14px}.result-table{width:100%;border-collapse:collapse;margin-top:12px}.result-table th,.result-table td{border:1px solid var(--line);padding:8px;text-align:left}.result-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 @media(max-width:600px){.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.form-card{padding:15px}}
 
+
+/* Premium 3D visual refresh */
+body{background:radial-gradient(ellipse at 12% 0%,#e4efff 0,transparent 34%),linear-gradient(180deg,#f8fbff,#edf3fb 55%,#f9fbff)}
+.site-banner{background:linear-gradient(135deg,#061b45,#123c80 48%,#061b45);padding:12px 0;box-shadow:inset 0 -1px 0 #e8c66b55}
+.site-banner img{height:178px;max-height:178px;width:auto;max-width:min(94%,430px);object-fit:contain;filter:drop-shadow(0 12px 18px #0008)}
+header{background:#ffffffed;backdrop-filter:blur(16px);box-shadow:0 12px 32px #08295b20;border-bottom:1px solid #d5e2f5}
+.brand{gap:13px}.brand-logo{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 5px 7px #102c5a30)}
+.hero{background:radial-gradient(circle at 82% 18%,#3b85d7 0,transparent 28%),linear-gradient(125deg,#06183d,#0d3975 52%,#1769aa);position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,#ffffff0c 50%,transparent 65%);pointer-events:none}
+.hero-layout{position:relative}.hero-card{background:linear-gradient(145deg,#ffffff27,#ffffff0c);border:1px solid #ffffff60;border-radius:22px;box-shadow:0 22px 45px #03132f55,inset 0 1px #ffffff65;transform:perspective(900px) rotateY(-5deg) rotateX(2deg)}
+.btn,.card,.course,.form-card,.contact-box,.info-card,.notice-panel,.side-panel{box-shadow:0 12px 26px #12345a12,0 3px 8px #12345a08;transition:transform .22s ease,box-shadow .22s ease}
+.btn{border-radius:12px;box-shadow:0 6px 0 #a97820,0 12px 22px #081d3a25;transform:translateY(0)}.btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 #a97820,0 18px 28px #081d3a2b}
+.card,.course,.form-card,.contact-box,.info-card{border:1px solid #dce7f7;border-radius:17px;background:linear-gradient(145deg,#fff,#f6f9ff);box-shadow:0 13px 28px #12345a12,inset 0 1px #fff}
+.card:hover,.course:hover,.info-card:hover{transform:translateY(-5px) perspective(700px) rotateX(1deg);box-shadow:0 20px 35px #12345a20}
+.about-panel{background:linear-gradient(145deg,#0c2b5b,#1769aa);border:1px solid #ffffff38;border-radius:20px;box-shadow:0 18px 35px #0a285044,inset 0 1px #ffffff30}
+.slider{border-radius:20px;box-shadow:0 18px 35px #153b6230;border:1px solid #ffffffaa}
+.panel-title,.navigation-bar{background:linear-gradient(100deg,#071d46,#174d8c)}
+@media(max-width:700px){.site-banner img{height:130px;max-height:130px}.brand-logo{width:48px;height:48px}.hero-card{transform:none}}
+
 </style>
 </head>
 <body>
 <div class="topline"><div class="wrap"><span>হাট করই বাজার, নন্দীগ্রাম, বগুড়া</span><span>যোগাযোগ: <a href="tel:01828260809">01828260809</a> · <a href="tel:01728520084">01728520084</a></span></div></div>
-<div class="site-banner"><img src="header-banner.svg" alt="শাহীন আলম প্রাইভেট সেন্টার"></div>
+<div class="site-banner"><img src="logo-3d.png" alt="শাহীন আলম প্রাইভেট সেন্টার 3D লোগো"></div>
 <header>
   <div class="wrap header-top">
-    <a class="brand" href="#home"><span class="mark">শা</span><span class="brand-name">শাহীন আলম প্রাইভেট সেন্টার<small>SHAHEEN ALAM PRIVATE CENTER</small></span></a>
+    <a class="brand" href="#home"><img class="brand-logo" src="logo-3d.png" alt="লোগো"><span class="brand-name">শাহীন আলম প্রাইভেট সেন্টার<small>SHAHEEN ALAM PRIVATE CENTER</small></span></a>
     <nav class="top-links"><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a><a href="admin.html">Admin Login</a></nav>
     <button class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন">☰</button>
   </div>
